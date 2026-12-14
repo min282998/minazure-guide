@@ -353,6 +353,36 @@ a.matrix-row:hover{background:rgba(255,255,255,.05)}
 .sub-head{margin:38px 0 0}
 .sub-head h3{font-size:22px;letter-spacing:-.02em}
 .sub-head p{color:var(--muted);font-size:15px;margin-top:6px}
+/* discover accordion */
+.more-list{display:grid;gap:12px}
+.more-item{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:.25s}
+.more-item[open]{background:var(--card-2);border-color:rgba(139,107,255,.32)}
+.more-item summary{
+  list-style:none;cursor:pointer;display:grid;grid-template-columns:44px 1fr auto 28px;
+  gap:14px;align-items:center;padding:15px 20px;
+}
+.more-item summary::-webkit-details-marker{display:none}
+.more-item .mi{
+  width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:18px;
+  background:rgba(255,77,141,.12);border:1px solid rgba(255,77,141,.22);
+}
+.more-item .mt{font-weight:650;font-size:16.5px;letter-spacing:-.01em}
+.more-item .mh{color:var(--muted);font-size:13.5px}
+.more-item .ma{
+  width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
+  border:1px solid var(--line);color:var(--muted);font-size:16px;transition:transform .25s,color .25s,border-color .25s;
+}
+.more-item[open] .ma{transform:rotate(45deg);color:var(--pink);border-color:rgba(255,77,141,.45)}
+.more-body{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:22px;padding:2px 20px 20px;align-items:start}
+.more-body .shot{padding:6px;background:rgba(255,255,255,.04)}
+.more-copy{font-size:15px;color:#dcd4ee}
+.more-copy b{color:var(--ink)}
+.more-copy p + p{margin-top:10px}
+@media(max-width:860px){
+  .more-body{grid-template-columns:1fr}
+  .more-item .mh{display:none}
+  .more-item summary{grid-template-columns:44px 1fr 28px}
+}
 @media(max-width:700px){
   .matrix-row{grid-template-columns:1fr;gap:5px;padding:13px 16px;font-size:14px}
   .matrix-head{display:none}
@@ -623,6 +653,7 @@ html.js .reveal.in{opacity:1;transform:none}
   <a href="#groq"><b>4</b> API key</a>
   <a href="#settings"><b>5</b> Cài đặt</a>
   <a href="#tips"><b>6</b> Mẹo</a>
+  <a href="#more"><b>7</b> Khám phá</a>
 </nav>
 
 <!-- ================= QUICK START ================= -->
@@ -1096,6 +1127,61 @@ html.js .reveal.in{opacity:1;transform:none}
     </div>
   </div>
 </section>
+<!-- ================= MORE ================= -->
+<section id="more">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Khám phá thêm</div>
+      <h2>Mấy tính năng nhỏ mà hay ho</h2>
+      <p>Những thứ ít trình duyệt khác có. Bấm từng mục để mở ảnh và công dụng.</p>
+    </div>
+    <div class="more-list reveal">
+      <details class="more-item" open>
+        <summary><span class="mi">✨</span><span class="mt">Tán xạ màu video</span><span class="mh">Ánh sáng toả theo video</span><span class="ma">+</span></summary>
+        <div class="more-body">
+          <figure class="shot"><img src="more-tanxa.jpg" alt="Cài đặt Tán xạ màu video" data-full="more-tanxa.jpg"></figure>
+          <div class="more-copy">
+            <p><b>Tác dụng:</b> Màu sắc của video toả ra viền màn hình như đèn nền, giúp khung hình “chìm” hơn và đỡ mỏi mắt khi xem tối.</p>
+            <p><b>Dùng khi:</b> Xem phim hoặc video toàn màn hình vào buổi tối. Máy yếu thì tắt bớt cho đỡ nóng.</p>
+          </div>
+        </div>
+      </details>
+
+      <details class="more-item">
+        <summary><span class="mi">🏝️</span><span class="mt">Đảo thông minh (HyperOS Dynamic)</span><span class="mh">Điều khiển nhạc trên Dynamic Island</span><span class="ma">+</span></summary>
+        <div class="more-body">
+          <figure class="shot"><img src="more-hyperos.jpg" alt="Cài đặt Đảo thông minh HyperOS" data-full="more-hyperos.jpg"></figure>
+          <div class="more-copy">
+            <p><b>Tác dụng:</b> Đưa điều khiển nhạc và thông báo nổi lên “đảo” của HyperOS, gọn gàng và không che nội dung.</p>
+            <p><b>Dùng khi:</b> Bạn dùng điện thoại Xiaomi chạy HyperOS và hay nghe nhạc hoặc xem video nền.</p>
+          </div>
+        </div>
+      </details>
+
+      <details class="more-item">
+        <summary><span class="mi">🔐</span><span class="mt">Khoá thẻ ẩn danh &amp; kho video</span><span class="mh">Riêng tư hơn tab ẩn danh thường</span><span class="ma">+</span></summary>
+        <div class="more-body">
+          <figure class="shot"><img src="more-vault.jpg" alt="Cài đặt khoá thẻ ẩn danh và kho video" data-full="more-vault.jpg"></figure>
+          <div class="more-copy">
+            <p><b>Tác dụng:</b> Tab ẩn danh riêng và video bí mật đều nằm sau mã PIN — khác với tab ẩn danh thường ai cũng mở được.</p>
+            <p><b>Dùng khi:</b> Dùng máy chung, mượn máy, hoặc có nội dung riêng tư muốn giữ kín.</p>
+          </div>
+        </div>
+      </details>
+
+      <details class="more-item">
+        <summary><span class="mi">🎨</span><span class="mt">12 phong cách giao diện</span><span class="mh">Đổi màu, nền động theo gu</span><span class="ma">+</span></summary>
+        <div class="more-body">
+          <figure class="shot"><img src="more-theme.jpg" alt="Cài đặt giao diện và màu sắc" data-full="more-theme.jpg"></figure>
+          <div class="more-copy">
+            <p><b>Tác dụng:</b> Đổi bảng màu, phong cách hiển thị và bật nền động cho toàn bộ app.</p>
+            <p><b>Dùng khi:</b> Muốn app hợp gu, dễ chịu hơn khi dùng lâu, hoặc đổi tông cho buổi tối.</p>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer>
@@ -1180,6 +1266,9 @@ document.querySelectorAll('.shot img').forEach(img => {
 });
 lb.addEventListener('click', () => lb.classList.remove('open'));
 addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+
+// open every accordion before printing
+addEventListener('beforeprint', () => document.querySelectorAll('details').forEach(d => { d.open = true; }));
 
 // copy buttons
 document.querySelectorAll('[data-copy]').forEach(btn => {
