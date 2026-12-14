@@ -9,13 +9,13 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌙</text></svg>">
 <style>
 :root{
-  --bg:#0a0712;
-  --bg-2:#120c1f;
-  --card:rgba(255,255,255,.045);
-  --card-2:rgba(255,255,255,.07);
-  --line:rgba(255,255,255,.09);
-  --ink:#f6f2ff;
-  --muted:#a89dc2;
+  --bg:#171226;
+  --bg-2:#1e1730;
+  --card:rgba(255,255,255,.07);
+  --card-2:rgba(255,255,255,.105);
+  --line:rgba(255,255,255,.12);
+  --ink:#faf7ff;
+  --muted:#bdb2d6;
   --pink:#ff4d8d;
   --lilac:#8b6bff;
   --mint:#57e6c4;
@@ -31,9 +31,10 @@ body{
   background:var(--bg);color:var(--ink);font-family:var(--font);
   line-height:1.65;font-size:17px;overflow-x:hidden;
   background-image:
-    radial-gradient(900px 600px at 85% -10%, rgba(139,107,255,.20), transparent 60%),
-    radial-gradient(800px 500px at -10% 10%, rgba(255,77,141,.14), transparent 55%),
-    radial-gradient(700px 500px at 50% 110%, rgba(87,230,196,.07), transparent 60%);
+    radial-gradient(1000px 620px at 80% -8%, rgba(154,126,255,.30), transparent 62%),
+    radial-gradient(820px 520px at -8% 12%, rgba(255,100,160,.18), transparent 58%),
+    radial-gradient(760px 520px at 50% 108%, rgba(110,240,210,.10), transparent 62%),
+    radial-gradient(900px 420px at 50% -6%, rgba(255,255,255,.07), transparent 60%);
   background-attachment:fixed;
 }
 ::selection{background:rgba(255,77,141,.35)}
@@ -49,7 +50,7 @@ img{max-width:100%;display:block}
 /* ---------- header ---------- */
 header.nav{
   position:sticky;top:0;z-index:90;backdrop-filter:blur(18px);
-  background:rgba(10,7,18,.72);border-bottom:1px solid rgba(255,255,255,.06);
+  background:rgba(23,18,38,.72);border-bottom:1px solid rgba(255,255,255,.08);
 }
 .nav-in{display:flex;align-items:center;gap:26px;height:68px;max-width:var(--max);margin:0 auto;padding:0 26px}
 .brand{display:flex;align-items:center;gap:11px;font-weight:700;letter-spacing:-.01em;font-size:18px}
@@ -57,7 +58,7 @@ header.nav{
   width:32px;height:32px;border-radius:50%;background:var(--grad);
   box-shadow:0 0 22px rgba(180,92,255,.55);position:relative;flex:0 0 auto;
 }
-.brand .orb::after{content:"";position:absolute;inset:7px;border-radius:50%;background:#0a0712}
+.brand .orb::after{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--bg)}
 .brand small{color:var(--muted);font-weight:500;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 .nav-links{display:flex;gap:6px;margin-left:auto}
 .nav-links a{padding:9px 14px;border-radius:999px;font-size:14.5px;color:var(--muted);transition:.2s}
@@ -261,8 +262,8 @@ h2{font-size:clamp(30px,3.6vw,44px);line-height:1.12;letter-spacing:-.03em;font-
 /* table of contents */
 .toc{
   position:sticky;top:68px;z-index:70;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;
-  padding:10px 26px;background:rgba(8,6,15,.78);backdrop-filter:blur(18px);
-  border-bottom:1px solid rgba(255,255,255,.05);
+  padding:10px 26px;background:rgba(23,18,38,.8);backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(255,255,255,.07);
 }
 .toc a{
   display:inline-flex;align-items:center;gap:9px;padding:8px 15px;border-radius:999px;
@@ -328,6 +329,35 @@ h2{font-size:clamp(30px,3.6vw,44px);line-height:1.12;letter-spacing:-.03em;font-
 .vault-row b{display:block;font-size:15px;letter-spacing:-.01em}
 .vault-row small{color:var(--muted);font-size:12.5px}
 .vault-row em{margin-left:auto;font-style:normal;font-size:11px;font-weight:700;color:var(--mint);border:1px solid rgba(87,230,196,.3);background:rgba(87,230,196,.1);padding:3px 9px;border-radius:999px;white-space:nowrap}
+/* purpose blocks */
+.why{display:grid;gap:10px;margin-top:18px}
+.why-item{display:flex;gap:12px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:15px;padding:12px 15px}
+.why-item .wi{flex:0 0 auto;font-size:16px;line-height:1.4}
+.why-item b{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--pink);margin-bottom:2px}
+.why-item span{font-size:14.5px;color:#e2dbf2;line-height:1.5}
+/* quick matrix */
+.matrix{margin-top:22px;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--card)}
+.matrix-row{
+  display:grid;grid-template-columns:1.05fr 1.35fr 1fr;gap:16px;padding:14px 22px;
+  border-bottom:1px solid rgba(255,255,255,.07);font-size:14.5px;color:#dcd4ee;align-items:start;
+}
+.matrix-row:last-child{border-bottom:0}
+.matrix-head{
+  background:rgba(139,107,255,.13);font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;
+  color:#d3c2ff;font-weight:700;
+}
+a.matrix-row:hover{background:rgba(255,255,255,.05)}
+.matrix-row .m-name{font-weight:650;color:var(--ink)}
+.matrix-row .m-name small{display:block;font-weight:400;color:var(--muted);font-size:12.5px;margin-top:2px}
+.matrix-row em{font-style:normal;color:var(--mint)}
+.sub-head{margin:38px 0 0}
+.sub-head h3{font-size:22px;letter-spacing:-.02em}
+.sub-head p{color:var(--muted);font-size:15px;margin-top:6px}
+@media(max-width:700px){
+  .matrix-row{grid-template-columns:1fr;gap:5px;padding:13px 16px;font-size:14px}
+  .matrix-head{display:none}
+  .matrix-row .m-name small{margin-top:0}
+}
 /* callout */
 .callout{
   border-radius:18px;padding:20px 22px;margin-top:22px;font-size:14.6px;color:#e7defa;
@@ -624,6 +654,22 @@ html.js .reveal.in{opacity:1;transform:none}
       <div class="device"><span class="cam"></span><img src="02-menu-annotated.jpg" alt="Menu Minazure với các mục Ẩn danh, Phụ đề AI, Kho video, Đa Tab" data-full="02-menu-annotated.jpg"></div>
       <figcaption>Menu 3 gạch – nơi chứa hầu hết tính năng của app.</figcaption>
     </figure>
+
+    <div class="sub-head reveal">
+      <h3>Bảng tra nhanh: tính năng nào để làm gì?</h3>
+      <p>Mỗi tính năng có một việc chính. Nhìn bảng là biết khi nào cần dùng.</p>
+    </div>
+    <div class="matrix reveal">
+      <div class="matrix-row matrix-head"><span>Tính năng</span><span>Tác dụng</span><span>Dùng khi nào</span></div>
+      <a class="matrix-row" href="#adblock"><span class="m-name">🛡️ Chặn quảng cáo<small>Minazure Shield</small></span><span>Bỏ quảng cáo, tracker và chặn trang tự nhảy</span><span>Lướt web, đọc báo, xem phim</span></a>
+      <a class="matrix-row" href="#subtitle"><span class="m-name">🎬 Phụ đề AI<small>Dịch video bằng âm thanh</small></span><span>Nghe âm thanh, chép lời, dịch sang tiếng Việt</span><span>Video tiếng nước ngoài, video thiếu phụ đề</span></a>
+      <a class="matrix-row" href="#videos"><span class="m-name">📥 Kho video<small>+ Kho bí mật</small></span><span>Tải video xem offline, giấu video riêng tư</span><span>Mạng yếu, muốn xem lại, video riêng tư</span></a>
+      <a class="matrix-row" href="#workspace"><span class="m-name">🪟 Đa Tab<small>Cửa sổ nổi độc lập</small></span><span>Mở nhiều cửa sổ web cùng lúc như máy tính</span><span>Vừa đọc đề vừa tra từ điển</span></a>
+      <a class="matrix-row" href="#security"><span class="m-name">🔐 Bảo mật PIN<small>4 lớp khoá</small></span><span>Khoá app, tab ẩn danh và kho video</span><span>Dùng máy chung hoặc mượn máy</span></a>
+      <a class="matrix-row" href="#extras"><span class="m-name">🕶️ Ẩn danh<small>Không lưu vết</small></span><span>Không lưu lịch sử, cookie tách riêng</span><span>Tìm riêng tư, mượn máy</span></a>
+      <a class="matrix-row" href="#extras"><span class="m-name">📖 Đọc trang<small>Reader mode</small></span><span>Rút gọn bài viết thành văn bản sạch</span><span>Bài dài, màn hình nhỏ</span></a>
+      <a class="matrix-row" href="#extras"><span class="m-name">🔳 Quét QR<small>Camera</small></span><span>Mở link nhanh bằng camera</span><span>Mở link, WiFi, thanh toán</span></a>
+    </div>
   </div>
 </section>
 
@@ -681,6 +727,10 @@ html.js .reveal.in{opacity:1;transform:none}
         <div class="f-num">Tính năng 01 · Bảo vệ</div>
         <h3>Chặn quảng cáo & theo dõi</h3>
         <p>Bộ lọc hơn 190.000 tên miền chặn quảng cáo, tracker và mã độc ngay từ tầng mạng. Càng lướt, bạn càng thấy web nhẹ và nhanh hơn.</p>
+        <div class="why">
+          <div class="why-item"><span class="wi">🎯</span><div><b>Tác dụng</b><span>Lọc quảng cáo, tracker và mã độc; chặn cả trang tự chuyển hướng.</span></div></div>
+          <div class="why-item"><span class="wi">📚</span><div><b>Dùng khi nào</b><span>Lướt web, đọc báo, xem phim — nhất là những trang hay nhảy quảng cáo.</span></div></div>
+        </div>
         <ul class="how">
           <li><span class="b">1</span><span>Bật <b>Chặn quảng cáo Minazure</b> trong menu hoặc Cài đặt.</span></li>
           <li><span class="b">2</span><span>Vào <b>Thống kê chặn quảng cáo</b> để xem số QC đã chặn và dữ liệu tiết kiệm.</span></li>
@@ -701,6 +751,10 @@ html.js .reveal.in{opacity:1;transform:none}
         <div class="f-num">Tính năng 02 · AI Media</div>
         <h3>Phụ đề AI: dịch video bằng âm thanh</h3>
         <p>Nghe hiểu mọi video nước ngoài mà không cần bật phụ đề gốc. Minazure bắt âm thanh đang phát, chép lời và dịch sang tiếng Việt ngay trên màn hình.</p>
+        <div class="why">
+          <div class="why-item"><span class="wi">🎯</span><div><b>Tác dụng</b><span>Bắt âm thanh đang phát, chép lời và dịch sang tiếng Việt theo thời gian thực.</span></div></div>
+          <div class="why-item"><span class="wi">📚</span><div><b>Dùng khi nào</b><span>Học video tiếng nước ngoài, xem phim không có phụ đề Việt, hoặc nghe bài giảng online.</span></div></div>
+        </div>
         <ul class="how">
           <li><span class="b">1</span><span>Mở <b>Menu → Phụ đề AI</b> (hoặc bật trong Cài đặt → Minazure Labs).</span></li>
           <li><span class="b">2</span><span>Lần đầu, cấp quyền <b>chia sẻ toàn bộ màn hình</b> để app nghe được âm thanh.</span></li>
@@ -727,6 +781,10 @@ html.js .reveal.in{opacity:1;transform:none}
         <div class="f-num">Tính năng 03 · Media</div>
         <h3>Kho video & Kho bí mật</h3>
         <p>Tải video từ web về xem offline, hoặc giấu những video riêng tư vào kho có mã PIN. Hai tab tách biệt: <b>Tất cả</b> và <b>Kho bí mật</b>.</p>
+        <div class="why">
+          <div class="why-item"><span class="wi">🎯</span><div><b>Tác dụng</b><span>Tải video về máy để xem offline; cất video riêng tư vào Kho bí mật khoá PIN.</span></div></div>
+          <div class="why-item"><span class="wi">📚</span><div><b>Dùng khi nào</b><span>Mạng yếu, muốn xem lại, hoặc có video không muốn người khác thấy.</span></div></div>
+        </div>
         <ul class="how">
           <li><span class="b">1</span><span>Bấm <b>+</b> để thêm video từ thư viện hoặc từ web đã tải.</span></li>
           <li><span class="b">2</span><span>Chuyển sang tab <b>Kho bí mật</b> để xem video riêng tư.</span></li>
@@ -747,6 +805,10 @@ html.js .reveal.in{opacity:1;transform:none}
         <div class="f-num">Tính năng 04 · Đa nhiệm</div>
         <h3>Đa Tab & cửa sổ nổi độc lập</h3>
         <p>Biến điện thoại thành nhiều “cửa sổ trình duyệt” như trên máy tính: mở nhiều workspace, thu nhỏ, phóng to, ghim vị trí và xoay dọc cho từng cửa sổ.</p>
+        <div class="why">
+          <div class="why-item"><span class="wi">🎯</span><div><b>Tác dụng</b><span>Chạy nhiều cửa sổ trình duyệt cùng lúc, mỗi cửa sổ độc lập.</span></div></div>
+          <div class="why-item"><span class="wi">📚</span><div><b>Dùng khi nào</b><span>Vừa đọc đề vừa tra từ điển, so sánh tài liệu, hoặc mở nhiều tab học tập.</span></div></div>
+        </div>
         <ul class="how">
           <li><span class="b">1</span><span>Bật công tắc tổng trong <b>Cài đặt → Minazure Labs → Không gian đa tab</b>.</span></li>
           <li><span class="b">2</span><span>Sau đó bật/tắt nhanh bằng <b>biểu tượng cửa sổ nổi</b> ở góc phải trang chủ, hoặc <b>Menu → Đa Tab</b>.</span></li>
@@ -775,6 +837,10 @@ html.js .reveal.in{opacity:1;transform:none}
         <div class="f-num">Tính năng 05 · Bảo mật</div>
         <h3>Ba lớp khoá, một mã PIN</h3>
         <p>Một mã PIN duy nhất để khoá cả app lẫn những vùng riêng tư: tab ẩn danh, kho video và toàn bộ ứng dụng khi mở lại.</p>
+        <div class="why">
+          <div class="why-item"><span class="wi">🎯</span><div><b>Tác dụng</b><span>Khoá app, tab ẩn danh và kho video bằng một mã PIN; DNS chặn thêm ở tầng mạng.</span></div></div>
+          <div class="why-item"><span class="wi">📚</span><div><b>Dùng khi nào</b><span>Dùng máy chung, mượn máy, hoặc muốn tab riêng tư không ai mở được.</span></div></div>
+        </div>
         <ul class="how">
           <li><span class="b">1</span><span><b>Mã PIN</b> là chìa khoá duy nhất cho cả 3 lớp khoá.</span></li>
           <li><span class="b">2</span><span>Bật khoá trong <b>Cài đặt → Bảo Mật &amp; Mật Khẩu</b>.</span></li>
@@ -797,6 +863,10 @@ html.js .reveal.in{opacity:1;transform:none}
         <div class="f-num">Tính năng 06-08 · Tiện ích</div>
         <h3>Ẩn danh, Đọc trang, Quét QR</h3>
         <p>Ba tiện ích nhỏ nhưng dùng hằng ngày: duyệt web không lưu vết, biến bài viết dài thành trang đọc sạch, và quét QR ngay trong trình duyệt.</p>
+        <div class="why">
+          <div class="why-item"><span class="wi">🎯</span><div><b>Tác dụng</b><span>Ẩn danh không lưu vết; Đọc trang làm sạch bài viết; Quét QR mở link nhanh.</span></div></div>
+          <div class="why-item"><span class="wi">📚</span><div><b>Dùng khi nào</b><span>Tuỳ tình huống: mượn máy, đọc bài dài, hoặc cần mở link từ mã QR.</span></div></div>
+        </div>
         <ul class="how">
           <li><span class="b">1</span><span><b>Ẩn danh</b>: Menu → Ẩn danh. Không lưu lịch sử, có thể khoá bằng PIN.</span></li>
           <li><span class="b">2</span><span><b>Chế độ đọc</b>: mở bài viết → Menu → Đọc trang. Chữ to, sạch quảng cáo.</span></li>
